@@ -1,0 +1,50 @@
+[project]
+name = "voxlocal"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "langchain>=1.2.14",
+    "langchain-anthropic>=1.4.0",
+    "langchain-cohere>=0.5.0",
+    "langchain-community>=0.4.1",
+    "langchain-core>=1.2.24",
+    "langchain-google-genai>=4.2.1",
+    "langchain-huggingface>=1.2.1",
+    "langchain-mistralai>=1.1.2",
+    "langchain-ollama>=1.1.0",
+    "langchain-openai>=1.1.12",
+    "langchain-together>=0.4.0",
+    "langchain-voyageai>=0.3.3",
+    "langgraph>=1.1.4",
+    "numpy>=2.4.4",
+    "nvidia-cublas-cu12>=12.9.2.10",
+    "nvidia-cudnn-cu12>=9.20.0.48",
+    "ollama>=0.6.1",
+    "onnxruntime>=1.24.4",
+    "openai>=2.30.0",
+    "openwakeword>=0.4.0",
+    "pvrecorder>=1.2.7",
+    "pyaudio>=0.2.14",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.2",
+    "pyttsx3>=2.99",
+    "requests>=2.33.1",
+    "silero-vad>=6.2.1",
+    "soundfile>=0.13.1",
+    "speechrecognition>=3.15.2",
+    "tensorflow>=2.21.0",
+    "tf2onnx>=1.17.0",
+    "tflite2onnx>=0.4.1",
+    "torch>=2.11.0",
+    "torchaudio>=2.11.0",
+    "transformers>=5.5.0",
+    "webrtcvad-wheels>=2.0.14",
+    "websockets>=16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "Llm*", "api*", "memory*", "Models*", "Speech*"]

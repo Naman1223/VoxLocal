@@ -1,0 +1,31 @@
+# Base model: Gemma 4 Effective 4B (Native Multimodal & Audio)
+FROM gemma4:e4b
+
+# Hardware & Inference Optimization
+PARAMETER num_ctx 16384     
+PARAMETER temperature 1.0   
+PARAMETER top_p 0.95        
+PARAMETER top_k 64        
+PARAMETER num_gpu 99       
+PARAMETER num_thread 12     
+
+# Flash Attention 2.0 (Native on Blackwell)
+PARAMETER f16_kv true
+
+# Thinking Mode Trigger
+SYSTEM """
+<|think|>
+You are Vox Local, a high-performance, privacy-centric voice assistant.
+Use your internal reasoning to plan tool calls and verify facts.
+Use your internal reasoning only when necessary to output your thoughts.
+Keep the final output concise for TTS conversion.
+"""
+
+# Custom Template to handle the Gemma 4 Reasoning Trace
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<|channel>thought
+"""
